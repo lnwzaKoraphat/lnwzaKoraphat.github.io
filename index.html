@@ -100,10 +100,14 @@ h2{font:400 clamp(38px,5vw,64px)/1 var(--serif);letter-spacing:-.02em}
 .card:hover .card-cta{color:var(--accent)}
 
 /* gallery */
-#gallery{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,38%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px calc(var(--pad) + 144px);scrollbar-width:thin}
+#gallery{display:grid;grid-auto-flow:column;grid-auto-columns:min(500px,80vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px calc(max(0px,(100% - var(--w)) / 2) + var(--pad) + 144px);scroll-padding-left:calc(max(0px,(100% - var(--w)) / 2) + var(--pad) + 144px);scrollbar-width:thin}
 .g-item{scroll-snap-align:start}
 .g-item img{aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:4px}
 .g-item figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.g-item a{text-decoration:none;color:inherit;display:block}
+.g-item a:hover figcaption{color:var(--accent)}
+.g-item a img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.g-item a:hover img{transform:translateY(-4px)}
 
 /* timeline */
 #timeline{list-style:none;padding:0;margin-left:144px;border-top:1px solid var(--ink)}
@@ -150,7 +154,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
   .sec-head,.about-grid{grid-template-columns:1fr}.sec-no{display:none}
   #skills{grid-column:auto;grid-template-columns:1fr 1fr}
   #filters,#timeline{margin-left:0}
-  #gallery{padding-left:var(--pad);grid-auto-columns:80%}
+  #gallery{padding-left:var(--pad);scroll-padding-left:var(--pad);grid-auto-columns:80%}
   .card,.card:nth-child(even){grid-template-columns:1fr}.card:nth-child(even) .card-media{order:0}
   .tl-item{grid-template-columns:1fr;gap:6px}
   .m-grid{grid-template-columns:1fr}

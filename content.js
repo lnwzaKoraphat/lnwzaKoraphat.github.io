@@ -137,6 +137,7 @@ window.CONTENT = {
   ],
 
   gallery: [
+    { src: 'assets/gallery/orbit-hub.webp', url: 'https://orbit-teaching-hub.pages.dev/', en: 'ORBIT Teaching Hub — course site for my classes ↗', th: 'ORBIT Teaching Hub — ศูนย์การเรียนของห้องที่สอน ↗' },
     { src: 'assets/shots/2gether-icons.webp', en: 'Neon icon set — 2GETHER', th: 'ชุดไอคอน Neon ของ 2GETHER' },
     { src: 'assets/gallery/slide-network.webp', en: 'Course deck — Computer Networks', th: 'สไลด์วิชาเครือข่ายคอมพิวเตอร์' },
     { src: 'assets/gallery/slide-network-04.webp', en: 'Lesson slide layout', th: 'เลย์เอาต์สไลด์บทเรียน' },

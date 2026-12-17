@@ -56,7 +56,7 @@
 
     const gallery = $('#gallery');
     if (gallery) gallery.innerHTML = C.gallery.map((g) => `
-      <figure class="g-item reveal"><img src="${g.src}" alt="${esc(g[lang])}" loading="lazy"><figcaption>${esc(g[lang])}</figcaption></figure>`).join('');
+      <figure class="g-item reveal">${g.url ? `<a href="${g.url}" target="_blank" rel="noopener">` : ''}<img src="${g.src}" alt="${esc(g[lang])}" loading="lazy"><figcaption>${esc(g[lang])}</figcaption>${g.url ? '</a>' : ''}</figure>`).join('');
 
     const tl = $('#timeline');
     if (tl) tl.innerHTML = C.timeline.map((e) => `
