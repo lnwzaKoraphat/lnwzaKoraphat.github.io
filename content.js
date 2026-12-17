@@ -28,7 +28,7 @@ window.CONTENT = {
   stats: [
     { n: '600+', en: 'real users on 2GETHER', th: 'ผู้ใช้จริงบน 2GETHER' },
     { n: '230', en: 'students on my grade system', th: 'นักศึกษาใช้ระบบเกรดของผม' },
-    { n: '5', en: 'live sites you can open', th: 'เว็บที่เปิดลองได้ทันที' }
+    { n: '6', en: 'live sites you can open', th: 'เว็บที่เปิดลองได้ทันที' }
   ],
 
   skills: [
@@ -41,8 +41,7 @@ window.CONTENT = {
   filters: [
     { id: 'all', en: 'All', th: 'ทั้งหมด' },
     { id: 'product', en: 'Products', th: 'ผลิตภัณฑ์' },
-    { id: 'edu', en: 'Education', th: 'การศึกษา' },
-    { id: 'tool', en: 'Tools', th: 'เครื่องมือ' }
+    { id: 'edu', en: 'Education', th: 'การศึกษา' }
   ],
 
   projects: [
@@ -64,7 +63,7 @@ window.CONTENT = {
       links: [{ en: 'Open live app', th: 'เปิดแอปจริง', url: 'https://2gether.koraphat-lua.workers.dev/' }]
     },
     {
-      id: 'caravan', cv: { en: 'Treasury, warehouse and member registry with Discord sign-in; permissions enforced in the database.', th: 'ระบบเงินกองกลาง คลังของ และทะเบียนสมาชิก ล็อกอินด้วย Discord ตรวจสิทธิ์ที่ฐานข้อมูล' }, cat: 'product', year: '2026',
+      id: 'caravan', cv: { en: 'Treasury, warehouse and member registry; Discord sign-in, permissions in the database.', th: 'ระบบเงินกองกลาง คลังของ และทะเบียนสมาชิก ล็อกอินด้วย Discord ตรวจสิทธิ์ที่ฐานข้อมูล' }, cat: 'product', year: '2026',
       title: 'Caravan',
       kind: { en: 'Community management system', th: 'ระบบบริหารกลุ่ม' },
       summary: {
@@ -118,26 +117,25 @@ window.CONTENT = {
       ]
     },
     {
-      id: 'reminder', cv: { en: 'Tasks become Calendar events with reminders and a 6:30 daily email; 30+ UI tests.', th: 'งานถูกสร้างเป็นนัดในปฏิทินพร้อมแจ้งเตือนและอีเมลสรุปเช้า มีชุดทดสอบกว่า 30 เคส' }, cat: 'tool', year: '2026',
-      title: { en: 'Web Reminder', th: 'Web Reminder' },
-      kind: { en: 'Personal dashboard on Google', th: 'แดชบอร์ดส่วนตัวบน Google' },
+      id: 'orbit', cat: 'edu', year: '2026', cv: { en: 'Course hub: 5 subjects, 32 units, 81 self-checking activities, 51 media items.', th: 'ศูนย์การเรียนของห้องที่สอน 5 วิชา 32 หน่วย กิจกรรม 81 ชุด และคลังสื่อ 51 รายการ' },
+      title: 'ORBIT Teaching Hub',
+      kind: { en: 'Course hub for 5 vocational subjects', th: 'ศูนย์การเรียนออนไลน์ 5 วิชา' },
       summary: {
-        en: 'A mobile-first dashboard for tasks, notes and Drive files. Every task becomes a Google Calendar event with two-stage reminders, and a summary email arrives at 6:30 every morning.',
-        th: 'แดชบอร์ดสำหรับมือถือ จัดการงาน โน้ต และไฟล์ใน Drive งานทุกชิ้นถูกสร้างเป็นนัดใน Google Calendar พร้อมแจ้งเตือน 2 ชั้น และส่งอีเมลสรุปทุกเช้า 6:30 น.'
+        en: 'One home for every class I teach: 5 subjects, 32 units with slides, 81 self-checking activities and a searchable library of 51 lessons, games, labs and worksheets. Students sign in with their student ID and land on this week’s lesson for their own room.',
+        th: 'ศูนย์รวมทุกวิชาที่สอน 5 วิชา 32 หน่วยพร้อมสไลด์ กิจกรรมตรวจคำตอบ 81 ชุด และคลังสื่อ 51 รายการทั้งบทเรียน เกม แล็บ และใบงาน นักเรียนเข้าด้วยเลขนักศึกษา แล้วระบบพาไปบทเรียนสัปดาห์นี้ของห้องตัวเอง'
       },
-      role: { en: 'Solo — design, Apps Script backend, test suite', th: 'ทำคนเดียว ออกแบบ เขียนระบบหลังบ้านด้วย Apps Script และชุดทดสอบ' },
-      stack: ['Google Apps Script', 'Sheets', 'Calendar', 'Drive', 'Playwright'],
+      role: { en: 'Solo — information design, UI, and structuring content from my lesson plans', th: 'ทำคนเดียว ออกแบบโครงสร้างข้อมูล หน้าจอ และเรียบเรียงเนื้อหาจากแผนการสอน' },
+      stack: ['JavaScript', 'Cloudflare Pages', 'Hash routing', 'localStorage', 'Accessibility'],
       points: {
-        en: ['All data stays in the owner’s own Google account — no outside server.', 'Drag to reorder priorities; deleting a task also removes its calendar event.', '30+ automated UI tests plus layout checks at three screen sizes, run against a mock-data preview.'],
-        th: ['ข้อมูลทั้งหมดอยู่ในบัญชี Google ของเจ้าของ ไม่มีเซิร์ฟเวอร์ภายนอก', 'ลากเพื่อจัดลำดับความสำคัญได้ และลบงานแล้วนัดในปฏิทินจะถูกลบตามไปด้วย', 'มีชุดทดสอบหน้าเว็บอัตโนมัติกว่า 30 เคส และตรวจเลย์เอาต์ 3 ขนาดจอ โดยรันกับหน้าพรีวิวที่ใช้ข้อมูลจำลอง']
+        en: ['Follows the semester plan week by week, so each room sees exactly what to study now.', 'Activities check answers and explain why; students can retry after a wrong answer.', 'A visual bookshelf for browsing subjects, a large-text toggle, and a guest mode for parents and other teachers.', 'Library filters by subject and type, and marks items that are not available yet.', 'Currently a prototype: progress stays in the browser and no grades are collected.'],
+        th: ['เดินตามแผนการสอนรายสัปดาห์ แต่ละห้องจึงเห็นว่าสัปดาห์นี้ต้องเรียนอะไร', 'กิจกรรมตรวจคำตอบพร้อมอธิบายเหตุผล ตอบผิดลองใหม่ได้', 'มีชั้นหนังสือสำหรับเลือกวิชา ปุ่มขยายตัวอักษร และโหมดผู้เยี่ยมชมสำหรับผู้ปกครองและครูท่านอื่น', 'คลังสื่อกรองตามวิชาและประเภทได้ และบอกสถานะรายการที่ยังเปิดไม่ได้', 'ตอนนี้เป็นต้นแบบ ความคืบหน้าเก็บในเบราว์เซอร์ และยังไม่เก็บคะแนน']
       },
-      shots: ['assets/shots/reminder.webp', 'assets/shots/reminder-m.webp'],
-      links: []
+      shots: ['assets/shots/orbit-shelf.webp', 'assets/shots/orbit-home.webp', 'assets/shots/orbit-m.webp', 'assets/shots/orbit-course.webp', 'assets/shots/orbit-media.webp'],
+      links: [{ en: 'Open site', th: 'เปิดเว็บ', url: 'https://orbit-teaching-hub.pages.dev/' }]
     }
   ],
 
   gallery: [
-    { src: 'assets/gallery/orbit-hub.webp', url: 'https://orbit-teaching-hub.pages.dev/', en: 'ORBIT Teaching Hub — course site for my classes ↗', th: 'ORBIT Teaching Hub — ศูนย์การเรียนของห้องที่สอน ↗' },
     { src: 'assets/shots/2gether-icons.webp', en: 'Neon icon set — 2GETHER', th: 'ชุดไอคอน Neon ของ 2GETHER' },
     { src: 'assets/gallery/slide-network.webp', en: 'Course deck — Computer Networks', th: 'สไลด์วิชาเครือข่ายคอมพิวเตอร์' },
     { src: 'assets/gallery/slide-network-04.webp', en: 'Lesson slide layout', th: 'เลย์เอาต์สไลด์บทเรียน' },
@@ -151,8 +149,8 @@ window.CONTENT = {
       title: { en: 'Student Teacher', th: 'ครูฝึกสอน' },
       org: { en: 'TTech vocational college', th: 'วิทยาลัยฐานเทคโนโลยี (TTech)' },
       points: {
-        en: ['Teach spreadsheets, digital media, AI and computer networking.', 'Built Academic Grade Hub — grades, attendance and registration used by 230 students.', 'Built the exam system, Network Quest and WinLab for my own classes.'],
-        th: ['สอนโปรแกรมตารางคำนวณ การผลิตสื่อดิจิทัล AI และเครือข่ายคอมพิวเตอร์', 'พัฒนา Academic Grade Hub ระบบเกรด การเข้าเรียน และทะเบียน มีนักศึกษาใช้งาน 230 คน', 'สร้างระบบสอบ Network Quest และ WinLab ใช้กับห้องที่สอนเอง']
+        en: ['Teach spreadsheets, digital media, AI and computer networking.', 'Built Academic Grade Hub — grades, attendance and registration used by 230 students.', 'Built ORBIT, the exam system, Network Quest and WinLab for my classes.'],
+        th: ['สอนโปรแกรมตารางคำนวณ การผลิตสื่อดิจิทัล AI และเครือข่ายคอมพิวเตอร์', 'พัฒนา Academic Grade Hub ระบบเกรด การเข้าเรียน และทะเบียน มีนักศึกษาใช้งาน 230 คน', 'สร้าง ORBIT Teaching Hub ระบบสอบ Network Quest และ WinLab ใช้กับห้องที่สอนเอง']
       }
     },
     {
