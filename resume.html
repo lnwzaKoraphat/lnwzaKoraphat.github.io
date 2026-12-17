@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Résumé — Koraphat Luangthep</title>
+<!-- Source of the PDF résumé. Open resume.html (English) or resume.html?lang=th, then print to PDF on A4. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#161412;--muted:#5f5850;--line:#d9d2c5;--accent:#b0390f;--serif:'Instrument Serif','Noto Serif Thai',Georgia,serif;--sans:'IBM Plex Sans Thai',system-ui,sans-serif}
+html{background:#ccc}
+body{width:210mm;min-height:297mm;margin:0 auto;background:#fbf9f4;color:var(--ink);font:400 9.2pt/1.45 var(--sans);padding:11mm 14mm 9mm}
+:lang(th) body{font-size:9pt;line-height:1.46}
+header{display:grid;grid-template-columns:1fr 26mm;gap:8mm;align-items:end;padding-bottom:4mm;border-bottom:1.2px solid var(--ink)}
+h1{font:400 30pt/1 var(--serif);letter-spacing:-.02em}
+:lang(th) h1{font-size:28pt;line-height:1.2}
+.role{font-weight:600;font-size:11pt;margin-top:3mm}
+.contact{color:var(--muted);margin-top:1.5mm;display:flex;flex-wrap:wrap;gap:0 10px}
+.contact a{color:inherit;text-decoration:none}
+header img{width:23mm;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:1mm}
+.summary{font-size:10pt;line-height:1.55;margin:4mm 0 0}
+.cols{display:grid;grid-template-columns:1fr 52mm;gap:8mm;margin-top:1mm}
+h2{font:400 14pt/1 var(--serif);color:var(--accent);margin:4mm 0 2mm;padding-bottom:1.5mm;border-bottom:1px solid var(--line)}
+:lang(th) h2{line-height:1.3}
+.item{margin-bottom:2.6mm;break-inside:avoid}
+.item-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item h3{font-size:10.4pt;font-weight:600}
+.when{color:var(--muted);font-size:8.6pt;white-space:nowrap}
+.org{color:var(--muted);font-size:8.8pt}
+ul{padding-left:4mm;margin-top:1mm}
+li{margin:.6mm 0}
+.stack{color:var(--accent);font-size:8.4pt;margin-top:.5mm}
+.proj p{margin-top:.5mm}
+.proj a{color:var(--muted);font-size:8.4pt;text-decoration:none;word-break:break-all}
+.side h4{font-size:8.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:2.5mm 0 1mm}
+.side p{font-size:9pt}
+footer{margin-top:4mm;padding-top:2.5mm;border-top:1px solid var(--line);color:var(--muted);font-size:8.4pt;display:flex;justify-content:space-between}
+@media print{html{background:none}body{margin:0}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="name"></h1>
+    <div class="role" id="role"></div>
+    <div class="contact" id="contact"></div>
+  </div>
+  <img src="assets/photo.webp" alt="">
+</header>
+<p class="summary" id="summary"></p>
+<div class="cols">
+  <main>
+    <h2 id="h-exp"></h2><div id="exp"></div>
+    <h2 id="h-proj"></h2><div id="proj"></div>
+  </main>
+  <aside class="side">
+    <h2 id="h-skills"></h2><div id="skills"></div>
+    <h2 id="h-edu"></h2><div id="edu"></div>
+    <h2 id="h-lang"></h2><div id="langs"></div>
+  </aside>
+</div>
+<footer><span id="avail"></span><span id="site"></span></footer>
+
+<script src="content.js"></script>
+<script>
+const C = window.CONTENT;
+const lang = new URLSearchParams(location.search).get('lang') === 'th' ? 'th' : 'en';
+document.documentElement.lang = lang;
+const t = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v[lang] : v);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const L = {
+  exp: { en: 'Experience', th: 'ประสบการณ์' }, proj: { en: 'Selected projects', th: 'ผลงานเด่น' },
+  skills: { en: 'Skills', th: 'ทักษะ' }, edu: { en: 'Education', th: 'การศึกษา' }, langs: { en: 'Languages', th: 'ภาษา' },
+  summary: {
+    en: 'Full-stack developer and UI designer who builds complete web products — database rules, backend logic and the interface — on Supabase, Cloudflare and Google Apps Script. As a student teacher I build and run the tools my own classes use, including a grade system used by 230 students, and shipped a venue app with 600+ real users. Looking for a full-time developer role.',
+    th: 'Full-stack Developer และ UI Designer พัฒนาเว็บได้ครบทั้งระบบ ตั้งแต่กฎของฐานข้อมูล ระบบหลังบ้าน ไปจนถึงหน้าจอผู้ใช้ ด้วย Supabase, Cloudflare และ Google Apps Script ระหว่างเป็นครูฝึกสอน ได้สร้างและดูแลเครื่องมือที่ใช้ในห้องเรียนจริง รวมถึงระบบเกรดที่มีนักศึกษาใช้งาน 230 คน และแอปร้านที่มีผู้ใช้จริง 600+ คน กำลังมองหางานประจำตำแหน่ง Developer'
+  },
+  langList: { en: [['Thai', 'Native'], ['English', 'TETET A2']], th: [['ไทย', 'ภาษาแม่'], ['อังกฤษ', 'TETET ระดับ A2']] },
+  avail: { en: 'Available April 2027 · Full-time · Bangkok', th: 'พร้อมเริ่มงาน เมษายน 2570 · งานประจำ · กรุงเทพฯ' }
+};
+const $ = (id) => document.getElementById(id);
+$('name').textContent = t(C.name);
+$('role').textContent = t(C.role);
+$('contact').innerHTML = [`<a href="mailto:${C.email}">${C.email}</a>`, `<a href="${C.github}">${C.github.replace('https://', '')}</a>`, esc(t(C.location))].map((x) => `<span>${x}</span>`).join('');
+$('summary').textContent = t(L.summary);
+['exp', 'proj', 'skills', 'edu'].forEach((k) => { $('h-' + k).textContent = t(L[k]); });
+$('h-lang').textContent = t(L.langs);
+
+// experience = timeline minus the education entry (last item)
+const jobs = C.timeline.slice(0, -1), school = C.timeline[C.timeline.length - 1];
+$('exp').innerHTML = jobs.map((e) => `
+  <div class="item"><div class="item-head"><h3>${esc(t(e.title))}</h3><span class="when">${esc(t(e.when))}</span></div>
+  <div class="org">${esc(t(e.org))}</div><ul>${t(e.points).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+
+$('proj').innerHTML = C.projects.map((p) => `
+  <div class="item proj"><div class="item-head"><h3>${esc(t(p.title))}</h3><span class="when">${esc(t(p.kind))}</span></div>
+  <div class="stack">${p.stack.map(esc).join(' · ')}</div>
+  <p>${esc(t(p.cv || p.summary))}</p>
+  ${p.links.length ? `<a href="${p.links[0].url}">${esc(p.links[0].url.replace('https://', '').replace(/\/$/, ''))}</a>` : ''}</div>`).join('');
+
+$('skills').innerHTML = C.skills.map((g) => `<h4>${esc(t(g.group))}</h4><p>${g.items.map(esc).join(', ')}</p>`).join('');
+$('edu').innerHTML = `<div class="item"><h3>${esc(t(school.title))}</h3><div class="org">${esc(t(school.org))}</div><div class="when">${esc(t(school.when))}</div></div>`;
+$('langs').innerHTML = t(L.langList).map(([a, b]) => `<p><b>${a}</b> — ${b}</p>`).join('');
+$('avail').textContent = t(L.avail);
+$('site').textContent = C.site || '';
+</script>
+</body>
+</html>
